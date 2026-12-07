@@ -58,8 +58,6 @@ function App() {
   };
 
   const handleSendMessage = async (content) => {
-    if (!currentConversationId) return;
-
     setIsLoading(true);
     try {
       // Optimistically add user message to UI
