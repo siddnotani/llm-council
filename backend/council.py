@@ -26,7 +26,7 @@ async def stage1_collect_responses(user_query: str) -> List[Dict[str, Any]]:
         if response is not None:  # Only include successful responses
             stage1_results.append({
                 "model": model,
-                "response": response.get('content', '')
+                "response": response['content']
             })
 
     return stage1_results
@@ -101,7 +101,7 @@ Now provide your evaluation and ranking:"""
     stage2_results = []
     for model, response in responses.items():
         if response is not None:
-            full_text = response.get('content', '')
+            full_text = response['content']
             parsed = parse_ranking_from_text(full_text)
             stage2_results.append({
                 "model": model,
@@ -170,7 +170,7 @@ Provide a clear, well-reasoned final answer that represents the council's collec
 
     return {
         "model": CHAIRMAN_MODEL,
-        "response": response.get('content', '')
+        "response": response['content']
     }
 
 
@@ -281,7 +281,7 @@ Title:"""
         # Fallback to a generic title
         return "New Conversation"
 
-    title = response.get('content', 'New Conversation').strip()
+    title = response['content'].strip()
 
     # Clean up the title - remove quotes, limit length
     title = title.strip('"\'')
