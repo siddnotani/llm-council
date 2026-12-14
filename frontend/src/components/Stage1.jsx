@@ -5,7 +5,7 @@ import './Stage1.css';
 export default function Stage1({ responses }) {
   const [activeTab, setActiveTab] = useState(0);
 
-  if (!responses || responses.length === 0) {
+  if (responses.length === 0) {
     return null;
   }
 
